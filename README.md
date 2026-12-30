@@ -3,9 +3,11 @@
 **Codex Co-Driver is a local-first routing experiment for the [Codex CLI](https://github.com/openai/codex).** Describe a task once. The goal is to recommend a model, reasoning effort and team, then show what actually ran and what evidence supports the result.
 
 > [!NOTE]
-> We’re testing a prototype privately. This repository contains the design, examples and contribution templates. There is no public CLI package to install yet.
+> **Private prototype · Source-available release planned**
+>
+> This repository contains design documents, examples and contribution templates. The router source and installable CLI are not yet public.
 
-[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Get involved](#get-involved)
+[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Licensing](docs/licensing.md) · [Get involved](#get-involved)
 
 ## Try the routing challenge
 
@@ -88,6 +90,12 @@ flowchart TD
 | Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No published results. |
 | Adaptive routing | Proposed. Requires independent evaluation. |
 
+## Source-available licensing
+
+We plan to publish the router source for **free personal and internal business use**, including private modifications. An agency could use Co-Driver to build and sell a client’s app. If it ships Co-Driver inside the app or sells access to the router, it would need a separate commercial agreement.
+
+See the [licensing plan and examples](docs/licensing.md) or [contact Bee Flow](https://beeflow.nl/contact) about distribution or hosting. No project license has been adopted yet.
+
 ## Get involved
 
 **If you pick a model for one turn, when should automatic routing resume?** Join the [model selection discussion](https://github.com/Bee-Flow/codex-co-driver/discussions/3), or weigh in on [independent verification](https://github.com/Bee-Flow/codex-co-driver/discussions/4) and [quality per token](https://github.com/Bee-Flow/codex-co-driver/discussions/5).
@@ -96,4 +104,4 @@ Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-drive
 
 [Roadmap](ROADMAP.md) · [Open questions](DISCUSSIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project. Licensing is pending.
+An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project.

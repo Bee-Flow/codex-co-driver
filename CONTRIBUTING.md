@@ -1,6 +1,6 @@
 # Contributing to Codex Co-Driver
 
-We welcome design feedback, synthetic routing scenarios and documentation corrections. The project is in active development and the public repository is documentation-only. Please hold implementation submissions until the project scope and licensing decision are published.
+We welcome design feedback, synthetic routing scenarios and documentation corrections. The project is in active development and the public repository is documentation-only. Please wait to submit implementation code until we publish the software license and open the project to code contributions.
 
 ## Where to start
 
@@ -36,4 +36,8 @@ Use invented names and data. Omit real prompts, customer information, repository
 4. Preview Markdown and Mermaid on GitHub, follow changed links and review the full diff for sensitive material.
 5. Open a pull request against `main` describing the change, how you checked it and any unresolved questions.
 
-Only submit material you are authorized to share publicly. No project license has been selected.
+## Rights and attribution
+
+Submit only material you can share publicly. For adapted text, examples or artwork, link to the original and identify its license and any changes. Check for employer or client restrictions before submitting. If permission is unclear, describe the issue in your own words and leave the material out.
+
+The [source-available licensing plan](docs/licensing.md) grants no rights. Submitting a pull request does not assign copyright or authorize commercial relicensing by itself. Before reusing a contribution in a software release, maintainers should [check the applicable permissions](docs/release-rights.md) and obtain any missing consent separately. Keep contracts and personal details out of public threads.

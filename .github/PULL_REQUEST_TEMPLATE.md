@@ -13,3 +13,4 @@ Mention links, rendering, diagrams or examples you reviewed.
 - [ ] I checked the rendered changes and relevant links.
 - [ ] The diff contains no private data, implementation code, credentials or internal configuration.
 - [ ] I am authorized to share this material publicly.
+- [ ] I identified any third-party material, its source, license and modifications, or included none.
