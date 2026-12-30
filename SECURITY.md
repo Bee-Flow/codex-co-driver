@@ -1,6 +1,6 @@
 # Security policy
 
-Codex Co-Driver is in the design stage. There are no published executables, packages or supported release versions. Please flag impersonation, accidental disclosure and potential design vulnerabilities.
+The public repository contains design documents, examples and community templates. There are no published executables, packages or supported release versions. Please flag impersonation, accidental disclosure and potential design vulnerabilities.
 
 ## Reporting a concern
 

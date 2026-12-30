@@ -4,15 +4,29 @@ We welcome design feedback, synthetic routing scenarios and documentation correc
 
 ## Where to start
 
-- Use [Discussions](https://github.com/Bee-Flow/codex-co-driver/discussions) for questions, alternatives and early ideas.
+- Explore [three open design questions](DISCUSSIONS.md). Use [Discussions](https://github.com/Bee-Flow/codex-co-driver/discussions) for questions, alternatives and early ideas.
 - Use [Issues](https://github.com/Bee-Flow/codex-co-driver/issues/new/choose) for a concrete proposal or documentation problem.
 - Follow [SECURITY.md](SECURITY.md) for sensitive concerns. Public issues and discussions are visible to everyone.
 
 ## A useful routing scenario
 
-Describe a fictional task, the constraint that changes the decision, the proposed route and a check that could disprove success. For example, a rename in a private helper can be checked locally. A rename in a public API may require a compatibility test against an existing client.
+Write two fictional prompts that differ in one important way. Explain which decision should change and give a check that could expose a mistake.
+
+| Prompt | Expected decision | Evidence |
+| --- | --- | --- |
+| “Rename a private helper.” | Keep the edit local. | All internal callers use the new name and focused tests pass. |
+| “Rename a public method and keep old clients working.” | Plan for compatibility. | A client using the old name and one using the new name both pass. |
+
+Interested in measurement? Review the [proposed benchmark protocol](BENCHMARKS.md) and suggest a case that a simple success rate could hide.
 
 Use invented names and data. Omit real prompts, customer information, repository contents, credentials, traces and private configuration.
+
+## Community guidelines
+
+- Challenge ideas with examples and explain what would change your mind.
+- Welcome different experience levels. Define project-specific terms for newcomers.
+- Keep feedback about the work. Personal attacks, harassment and discriminatory language are unwelcome.
+- Use the [security policy](SECURITY.md) for sensitive reports. Avoid quoting or reposting exposed information.
 
 ## Documentation pull requests
 
@@ -22,4 +36,4 @@ Use invented names and data. Omit real prompts, customer information, repository
 4. Preview Markdown and Mermaid on GitHub, follow changed links and review the full diff for sensitive material.
 5. Open a pull request against `main` describing the change, how you checked it and any unresolved questions.
 
-Only submit material you are authorized to share publicly. No project license has been selected. Please treat other contributors respectfully and critique ideas with specific examples.
+Only submit material you are authorized to share publicly. No project license has been selected.

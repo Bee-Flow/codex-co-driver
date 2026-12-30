@@ -1,22 +1,25 @@
 ---
 name: Routing proposal
-about: Describe a task, a routing decision and a way to verify it
+about: Compare two similar tasks and show how to check the routing decision
 title: "[Routing] "
 ---
 
-Use a fictional example. For sensitive reports, follow SECURITY.md.
+Use fictional examples. Omit private prompts, code, logs and personal information. For sensitive reports, follow SECURITY.md.
 
-## Task and constraints
+## Two similar prompts
 
-What should the user be able to do? Which limits must be respected?
+- Prompt A
+- Prompt B
+
+What changed between them? Which actions and files are allowed in each case?
 
 ## Proposed decision
 
-Which model capabilities, effort, context or delegation would you choose and why?
+Which action, model capabilities, effort, context or delegation should change and why? Which explicit user choices must stay in effect?
 
 ## Independent check
 
-What evidence would confirm success? What should happen if the check fails or cannot run?
+What observable evidence would confirm each result on the final revision? What should the activity view say if the check fails or cannot run?
 
 ## Trade-offs
 

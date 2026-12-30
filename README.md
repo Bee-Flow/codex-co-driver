@@ -1,96 +1,99 @@
-# Codex Co-Driver
+![Codex Co-Driver — You drive. Co-Driver finds the smartest route.](docs/assets/codex-co-driver.jpg)
 
-**You drive. Co-Driver finds the smartest route.**
+**Codex Co-Driver is a local-first routing experiment for the [Codex CLI](https://github.com/openai/codex).** Describe a task once. The goal is to recommend a model, reasoning effort and team, then show what actually ran and what evidence supports the result.
 
-[Roadmap](ROADMAP.md) · [Design discussions](https://github.com/Bee-Flow/codex-co-driver/discussions) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+> [!NOTE]
+> We’re testing a prototype privately. This repository contains the design, examples and contribution templates. There is no public CLI package to install yet.
 
-A typo in a help message and a race condition in a job queue can both start with “fix this.” Should they use the same model, reasoning effort and number of agents?
+[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Get involved](#get-involved)
 
-Codex Co-Driver is a proposed local-first routing engine for the [OpenAI Codex CLI](https://github.com/openai/codex). The goal is to let you describe the task once, see why a route was chosen and keep control of what runs.
+## Try the routing challenge
 
-> [!IMPORTANT]
-> **Active development · Design stage.** This repository contains documentation and community templates only. All behavior described below is planned. There is no installable package, release or published performance data.
+**Which of these tasks should produce a code change?** Assume the project allows edits unless the user says otherwise.
 
-Initiated by [Bee Flow](https://github.com/Bee-Flow) as an independent community project. Codex Co-Driver is neither affiliated with nor maintained or endorsed by OpenAI.
+1. “Build a read-only preview for closed tickets.”
+2. “Review the preview for closed tickets. Keep the workspace read-only.”
 
-## Why route a task?
+<details>
+<summary><strong>Compare your answer with the proposed routes</strong></summary>
 
-A small change can carry substantial risk. A one-line fix to a retry condition might need a reproducible failure, a careful review and a test for duplicate writes. A broad documentation edit might only need a link check. File count alone is a poor guide.
+### 1. Build the preview
 
-Our design starts with a question **before** choosing a model. *What evidence would convince you the task is done?* That evidence guides the initial route, when to escalate and which outcomes can inform later decisions.
+“Read-only” describes the feature. Start with one coding agent and a focused change. Check that a closed ticket opens in the preview, that the preview cannot change it and that editing an open ticket still works.
 
-## What would change in your workflow?
+### 2. Review the preview
 
-| Decision | With a manual Codex CLI workflow | With Co-Driver (planned) |
+“Read-only” describes the agent’s permissions. Inspect the existing behavior and report findings with supporting evidence. Leave the workspace unchanged. If a check would write files, explain what remains unverified.
+
+Both examples are fictional. You can [propose another pair](https://github.com/Bee-Flow/codex-co-driver/issues/new/choose).
+
+</details>
+
+## Same bug, different assignment
+
+Imagine a job sometimes runs twice after a timeout. These two requests call for different plans.
+
+| Decision | “Find out why it runs twice.” | “Fix it and add a regression test.” |
 | --- | --- | --- |
-| Starting a task | Choose settings or use your defaults | Infer intent, scope and uncertainty, then suggest a route within your limits |
-| Dividing work | Decide when to delegate | Split independent work only when it has a clear boundary |
-| Managing context | Select files and summarize prior work | Keep stable instructions together for cache reuse and pass task-specific context separately |
-| Handling failure | Inspect the result and retry | Distinguish an unavailable model from a failed check and apply bounded fallback or escalation |
-| Evaluating results | Review changes and run checks | Record independent evidence and use verified outcomes to refine local preferences |
+| **First step** | Trace the retry path without editing files. | Reproduce the duplicate in an isolated test. |
+| **Model and effort** | Start with moderate effort. Escalate if the evidence supports competing causes. | Choose a model suited to concurrency, subject to the user’s selection. |
+| **Team** | One investigator. | One implementer. Add a reviewer if the change affects shared retry logic. |
+| **Evidence** | Show how one request leads to two executions. Identify any uncertainty. | Show the test failing before the fix and passing afterward. Check that legitimate retries still work. |
 
-This comparison illustrates a workflow. It makes no claim about relative speed, quality or cost.
+<details>
+<summary><strong>Can a reviewer approve the work while the result is still unverified?</strong></summary>
 
-## Three tasks, three proposed routes
+Yes. Suppose you ask for a chess game that supports both mouse and touch input. The original plan assigns one developer. A reviewer joins later to inspect the move logic.
 
-| What you ask in Codex | Initial route | What counts as evidence |
-| --- | --- | --- |
-| “Correct the spelling of ‘receive’ in the help text.” | One agent, low effort, narrow context | Compare the rendered help output and confirm only the intended text changed |
-| “Find out why a timed-out job sometimes runs twice.” | Reproduce first, then increase reasoning effort if the cause is ambiguous | A regression test reproduces the duplicate before the fix and passes afterwards |
-| “Rename a client option across two independent SDKs.” | Consider parallel agents with separate write scopes and one integration review | Run both SDK test suites and check the agreed compatibility policy |
+| Signal | What the activity view should say |
+| --- | --- |
+| Plan | One developer. |
+| Observed work | One developer and one reviewer. Show why the reviewer joined. |
+| Review | Move logic approved for the current revision. |
+| Checks | Mouse input passed. Touch input has no recorded check. |
+| Result | **Unverified.** Run the missing touch check on the same revision. |
 
-**If a check cannot run**, the result should stay unverified. A missing test environment should never count as a successful fix or trigger unlimited retries.
+If a separate browser test already demonstrates touch input on that revision, it can supply the missing evidence. The absence of an automatically matched test suite alone cannot settle the result.
+
+</details>
 
 ## Proposed architecture
 
 ```mermaid
 flowchart TD
-    A["Task and user constraints"] --> B["Local intent and context analysis"]
-    B --> C["Select model, effort and agents"]
-    C --> D["Codex CLI execution"]
-    D --> E{"Independent verification"}
-    E -->|Passed| F["Return result and evidence"]
-    F --> G["Local verified outcomes"]
-    G -->|Future tasks| C
-    E -->|Failed or inconclusive| H{"Allowed retry within budget?"}
-    H -->|Yes| C
-    H -->|No| I["Stop and report uncertainty"]
+    A["Task, permissions and user choices"] --> B["Define the goal and required checks"]
+    B --> C["Suggest a model, effort and team"]
+    C --> D["Run within the agreed limits"]
+    D --> E{"Independent checks on the final revision"}
+    E -->|Passed| F["Report the verified result"]
+    E -->|Failed| G{"Retry allowed and within budget?"}
+    G -->|Yes| C
+    G -->|No| H["Report the failure"]
+    E -->|Missing evidence| I["Explain what remains unverified"]
+    F --> J["Evaluate local preferences offline"]
+    J -. Future tasks .-> C
 ```
 
-### Design principles
+- **User control.** Respect explicit model choices, approval requirements, file boundaries and delegation limits. Ask for clarification if the allowed action is unclear.
+- **Privacy.** Keep routing history local by default. Avoid storing raw prompts or source code. Codex may still use a remote model.
+- **Learning.** Test proposed rule changes on separate tasks before adopting them. Make local preferences easy to inspect, disable and reset.
 
-- **Native CLI integration.** Aim for minimal configuration and respect the user's model choices, approval rules and execution boundaries. The integration interface is still under design.
-- **Bounded resource use.** Consider token budgets, estimated cost, context size and cache reuse. Count retries, delegation and verification in the total. Show uncertainty when pricing or usage is unavailable.
-- **Independent verification.** Prefer reproducible checks with explicit acceptance criteria. An agent's own confidence is insufficient evidence.
-- **Local learning.** Start with explainable rules. Evaluate changes to routing preferences against independently verified outcomes, with controls to inspect, reset or disable learning.
-- **Privacy by design.** Keep routing state local by default and avoid retaining raw prompts or source in routing history. Local routing can still involve remote inference through Codex. The design must make that boundary clear.
+## Project status
 
-## Installation plan
-
-There is nothing to install yet. Here is how we expect first-time setup to work.
-
-1. Start with a working Codex CLI installation.
-2. Install Co-Driver from a distribution channel documented here once available.
-3. Review the detected capabilities and proposed defaults, then opt into routing.
-4. Try a small task, inspect the route and override it if needed.
-
-Package names, commands and supported versions are undecided. Wait for installation instructions in this repository before installing anything under this name.
-
-## Roadmap
-
-| Stage | Focus |
+| Area | Status |
 | --- | --- |
-| **Now** | Define task categories, verification criteria and privacy boundaries |
-| Next | Prototype a local route preview and a minimal Codex CLI integration |
-| Later | Add bounded execution, orchestration, context management and fallback |
-| Evaluation | Compare routes against a baseline before enabling adaptive learning |
+| Design, scenarios and contribution templates | Available here |
+| Routing and verification prototype | Private testing |
+| Integration with the standard Codex CLI | Planned |
+| Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No published results. |
+| Adaptive routing | Proposed. Requires independent evaluation. |
 
-See the [full roadmap and acceptance criteria](ROADMAP.md).
+## Get involved
 
-## Help shape the first version
+**If you pick a model for one turn, when should automatic routing resume?** Share your view in [Discussions](https://github.com/Bee-Flow/codex-co-driver/discussions) or explore [three open design questions](DISCUSSIONS.md).
 
-**What two tasks look similar but deserve different routes?** [Start a discussion](https://github.com/Bee-Flow/codex-co-driver/discussions) with a synthetic example, a constraint and a check that would tell you whether the result is correct.
+Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-driver/issues/1) or [a fair comparison with plain Codex](https://github.com/Bee-Flow/codex-co-driver/issues/2). Please use fictional examples and keep private code, conversations and logs out of public submissions.
 
-For concrete changes, [open an issue](https://github.com/Bee-Flow/codex-co-driver/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md). Please follow our [security policy](SECURITY.md) for sensitive reports.
+[Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-**Licensing is pending.** No project license has been selected or granted.
+An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project. Licensing is pending.
