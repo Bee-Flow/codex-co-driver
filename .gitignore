@@ -1,0 +1,23 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local routing state and traces
+.codex-co-driver/
+*.log
+*.jsonl
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.cache/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
