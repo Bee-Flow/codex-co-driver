@@ -1,6 +1,6 @@
 # Rights review before a software release
 
-Use this checklist for each proposed release, including a source archive, binary, package or container. The [licensing proposal](licensing.md) is a discussion document. Completing this checklist does not adopt it.
+Use this checklist for each proposed release, including a source archive, binary, package or container. The [source-available licensing plan](licensing.md) describes the intended uses. A release needs its own approved license.
 
 ## Record what ships
 
@@ -21,7 +21,7 @@ Keep signed agreements, personal information and internal review records private
 
 ## Approve a specific release
 
-- [ ] Resolve the open distribution and hosting questions. Have the rights holder approve the final license, the covered files, exceptions and effective version.
+- [ ] Check the final terms against the use cases in the licensing plan, including free forks and commercial hosting. Have the rights holder approve the license, covered files, exceptions and effective version.
 - [ ] Check that the README, contribution rules, package metadata and distribution channels describe the same terms. Identify any material under a different license.
 - [ ] Inspect each built artifact for the approved license, required notices and only the intended files. Exclude private logs, prompts, credentials and unpublished evaluation data.
 - [ ] Record the reviewed commit, artifact digests, approval date and reviewer privately. Recheck if the contents or terms change.
