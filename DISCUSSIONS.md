@@ -6,6 +6,8 @@ These questions are open. Share a fictional example, the decision you would pref
 
 ## Should model selection be dynamic on every Codex turn?
 
+[Join discussion #3](https://github.com/Bee-Flow/codex-co-driver/discussions/3)
+
 Imagine you pick a model for a difficult debugging task. Your next message is “Now update the changelog.” Should the router keep your choice, return to automatic selection or ask first?
 
 One option is to respect the scope of an explicit choice. A one-turn choice expires after that turn. A session choice stays in place until you change it.
@@ -13,6 +15,8 @@ One option is to respect the scope of an explicit choice. A one-turn choice expi
 What default would you want when the scope is unclear? How should the CLI make that choice visible without interrupting every task?
 
 ## How should coding agents independently verify their own results?
+
+[Join discussion #4](https://github.com/Bee-Flow/codex-co-driver/discussions/4)
 
 A reviewer approves a chess game’s move logic. Desktop checks pass. The user also asked for touch controls, and no mobile test suite is mapped to the project.
 
@@ -23,6 +27,8 @@ What evidence would you accept in a project with no test suite? Which checks sho
 [Help define the verification rules](https://github.com/Bee-Flow/codex-co-driver/issues/1)
 
 ## When does multi-agent orchestration actually improve quality per token?
+
+[Join discussion #5](https://github.com/Bee-Flow/codex-co-driver/discussions/5)
 
 Suppose a change spans two independent SDKs. One agent could update both in sequence. Two agents could work in parallel, with a final compatibility check.
 

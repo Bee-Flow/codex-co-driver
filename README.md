@@ -90,10 +90,10 @@ flowchart TD
 
 ## Get involved
 
-**If you pick a model for one turn, when should automatic routing resume?** Share your view in [Discussions](https://github.com/Bee-Flow/codex-co-driver/discussions) or explore [three open design questions](DISCUSSIONS.md).
+**If you pick a model for one turn, when should automatic routing resume?** Join the [model selection discussion](https://github.com/Bee-Flow/codex-co-driver/discussions/3), or weigh in on [independent verification](https://github.com/Bee-Flow/codex-co-driver/discussions/4) and [quality per token](https://github.com/Bee-Flow/codex-co-driver/discussions/5).
 
 Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-driver/issues/1) or [a fair comparison with plain Codex](https://github.com/Bee-Flow/codex-co-driver/issues/2). Please use fictional examples and keep private code, conversations and logs out of public submissions.
 
-[Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Roadmap](ROADMAP.md) · [Open questions](DISCUSSIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project. Licensing is pending.
