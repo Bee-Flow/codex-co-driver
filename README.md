@@ -5,7 +5,7 @@
 > [!NOTE]
 > We’re testing a prototype privately. This repository contains the design, examples and contribution templates. There is no public CLI package to install yet.
 
-[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Get involved](#get-involved)
+[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Licensing proposal](docs/licensing.md) · [Get involved](#get-involved)
 
 ## Try the routing challenge
 
@@ -88,6 +88,12 @@ flowchart TD
 | Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No published results. |
 | Adaptive routing | Proposed. Requires independent evaluation. |
 
+## Proposed licensing
+
+We want individuals and companies to use and modify Co-Driver internally for free, including when building software for paying clients. Selling Co-Driver, bundling it into a paid product or offering its routing as a paid service would require a separate agreement.
+
+The [source-available proposal](docs/licensing.md) explains the difference between selling your work and selling access to Co-Driver. **No project license has been adopted.**
+
 ## Get involved
 
 **If you pick a model for one turn, when should automatic routing resume?** Join the [model selection discussion](https://github.com/Bee-Flow/codex-co-driver/discussions/3), or weigh in on [independent verification](https://github.com/Bee-Flow/codex-co-driver/discussions/4) and [quality per token](https://github.com/Bee-Flow/codex-co-driver/discussions/5).
@@ -96,4 +102,4 @@ Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-drive
 
 [Roadmap](ROADMAP.md) · [Open questions](DISCUSSIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project. Licensing is pending.
+An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project.

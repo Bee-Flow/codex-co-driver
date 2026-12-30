@@ -36,4 +36,8 @@ Use invented names and data. Omit real prompts, customer information, repository
 4. Preview Markdown and Mermaid on GitHub, follow changed links and review the full diff for sensitive material.
 5. Open a pull request against `main` describing the change, how you checked it and any unresolved questions.
 
-Only submit material you are authorized to share publicly. No project license has been selected.
+## Rights and attribution
+
+Submit only material you can share publicly. For adapted text, examples or artwork, link to the original and identify its license and any changes. Check for employer or client restrictions before submitting. If permission is unclear, describe the issue in your own words and leave the material out.
+
+The [licensing proposal](docs/licensing.md) grants no rights. Submitting a pull request does not assign copyright or authorize commercial relicensing by itself. Before reusing a contribution in a software release, maintainers should [check the applicable permissions](docs/release-rights.md) and obtain any missing consent separately. Keep contracts and personal details out of public threads.
