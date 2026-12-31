@@ -1,6 +1,9 @@
-# Running the Co-Driver preview
+# Running the experimental Co-Driver CLI
 
 [Quick start](../README.md#try-it-offline) · [Launcher provenance](../cli/NOTICE.md) · [Offline evaluation](../evaluation/README.md)
+
+> [!WARNING]
+> **Experimental software for testing only.** Start with `--demo` or `--team-preview`. Live tasks can consume quota and send project data to Codex. If you see `Assessment unconfirmed`, Co-Driver could not verify the required check. Treat that turn as unverified, even if the answer looks right.
 
 ## Choose a mode
 

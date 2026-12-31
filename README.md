@@ -4,9 +4,12 @@
 
 **Let Codex switch models as the task changes, and see why.**
 
-Choose **Co-Driver** in the [Codex CLI](https://github.com/openai/codex) model picker. A quick question can go to one model. A design review can go to a team. For each message, you see who takes the lead, the requested reasoning level and when they ask for help.
+> [!WARNING]
+> **Experimental · 8Z.5 is not ready for production.** Co-Driver can pick the wrong model, call unnecessary agents or miss a required check. Extra agents use Codex quota. Token savings have not been established. [Try it offline](#try-it-offline) with fictional tasks first.
 
-**8Z.5 research preview** · Linux · English prompts · Read-only workspace
+Launch [Codex CLI](https://github.com/openai/codex) through Co-Driver and select **Co-Driver** in the model picker. A quick question can go to one model. A design review can go to a team. For each message, you see who takes the lead, the requested reasoning level and when they ask for help.
+
+**Linux** · English prompts · Read-only workspace
 
 [Try it offline](#try-it-offline) · [Read the dashboard](#read-the-dashboard) · [Run with Codex](#run-with-codex) · [Results](#how-often-did-it-pick-the-right-team) · [Code and models](#code-and-models)
 
