@@ -1,86 +1,150 @@
-![Codex Co-Driver — You drive. Co-Driver finds the smartest route.](docs/assets/codex-co-driver.jpg)
+<img align="right" src="docs/assets/logo.png" width="72" alt="">
 
 # Codex Co-Driver
 
-**See which model takes a task, why it was chosen and how much work the team did.** Co-Driver 8Z.5 adds an automatic route to the [Codex CLI](https://github.com/openai/codex) model picker. Its local planner chooses a lead, sets reasoning effort and decides whether specialists can start useful work in parallel.
+**Let Codex switch models as the task changes, and see why.**
 
-**Public research preview · English tasks · Read-only workspace · Linux**
+Choose **Co-Driver** in the [Codex CLI](https://github.com/openai/codex) model picker. A quick question can go to one model. A design review can go to a team. For each message, you see who takes the lead, the requested reasoning level and when they ask for help.
 
-[Try it offline](#try-it-offline) · [Run with Codex](#run-with-codex) · [Model weights](models/README.md) · [Evaluation](docs/evaluations/8z5.md) · [Licensing status](docs/licensing.md)
+**8Z.5 research preview** · Linux · English prompts · Read-only workspace
+
+[Try it offline](#try-it-offline) · [Read the dashboard](#read-the-dashboard) · [Run with Codex](#run-with-codex) · [Results](#how-often-did-it-pick-the-right-team) · [Code and models](#code-and-models)
+
+## One order, two receipts
+
+These two terminal previews use the same customer story. They show the plan **without calling a model**.
+
+### 1. Answer a customer’s question
+
+> A customer received two receipts for one order. Does that prove they paid twice? Answer in one sentence.
+
+![Co-Driver selects Luna 6 Low for a short reply and proposes no helpers.](docs/assets/8z5-solo.png)
+
+**Luna answers alone.** “Low” tells the model to spend less effort reasoning through this short question. “Lead” means it is responsible for the final answer.
+
+### 2. Prevent the problem and test the fix
+
+> A customer received two receipts for one order. Design a database contract to prevent double charges. Separately, write a test plan for failed payments.
+
+![Co-Driver selects Sol 6.2 High to lead, a Data specialist to check competing writes and a Validation specialist to design tests. It schedules a separate review.](docs/assets/8z5-team.png)
+
+**Co-Driver proposes two specialists without being asked to use agents.** Data checks what happens if two payment requests arrive at once. Validation designs tests. Sol combines their work, then a reviewer checks the answer in a fresh conversation.
 
 ## Try it offline
 
-Use Git and Python 3.11 or later. These commands work from a checkout without a Codex account, a GPU or a model download.
+On Linux with Git and Python 3.11+, paste these commands into a terminal. After cloning, the previews run locally without a Codex account, GPU or separate model download.
 
 ```sh
 git clone https://github.com/Bee-Flow/codex-co-driver.git
 cd codex-co-driver
 ./codex-codriver --demo
-./codex-codriver --team-preview
-./codex-codriver --dashboard-demo
 ```
 
-The demo previews four routes. Watch the lead move from **Luna 6 Low** to **Terra 6.1 Medium** to **Sol 6.2 High**, then stay on Sol and lower its effort to **Medium**. The team preview explains each proposed role. The dashboard demo uses example numbers.
+Watch the last two turns. A one-sentence summary still needs context, so Co-Driver picks Luna with Medium effort. For “Give me the filename only,” it keeps Luna and drops to Low.
 
-Try two requests about the same system. The first asks for a count. The second explicitly assigns independent work.
+<details>
+<summary>See all six choices in the terminal</summary>
+
+![Six offline turns move from Luna Low to Terra Medium, Sol High, Sol Medium, Luna Medium and finally Luna Low. Each choice includes a reason.](docs/assets/8z5-routes.png)
+
+</details>
+
+<details>
+<summary>Reproduce the receipt previews or try your own wording</summary>
 
 ```sh
-./codex-codriver --team-preview "A worker committed event 15 and crashed before ACK. The retry hit a unique key in the same transaction. How many effects committed?"
-./codex-codriver --team-preview "Use two agents to review rollback for a distributed event API. Have one inventory the facts and the other propose failure recovery tests."
+./codex-codriver --team-preview "A customer received two receipts for one order. Does that prove they paid twice? Answer in one sentence."
+./codex-codriver --team-preview "A customer received two receipts for one order. Design a database contract to prevent double charges. Separately, write a test plan for failed payments."
 ```
+
+</details>
+
+**A limitation you can test.** Replace “database contract” with “database rule” in the second receipt example. In 8Z.5 the lead then starts alone. The local rules can miss the same intent expressed in different words.
+
+## Read the dashboard
+
+Run `./codex-codriver --dashboard-demo` for this separate example. It uses **sample data** to show what a follow-up and review look like.
+
+![Sample dashboard with five agent turns. Data returns for a follow-up, the reviewer starts fresh and 75,840 of 106,200 input tokens are cached.](docs/assets/8z5-dashboard.png)
+
+| Question | Where to look |
+| --- | --- |
+| Did the lead ask the same specialist again? | Follow the **Data** rows. The thread changes from `new` to `reused`, so the specialist keeps its earlier conversation. |
+| Did the reviewer get a separate conversation? | **Reviewer** shows `fresh`. It checks the combined answer in a new thread. |
+| How much input came from cache? | **75,840 of 106,200 input tokens** were cached, or **71.4%**. The **FRESH** column counts the remaining 30,360. Output adds 2,299 tokens. |
+
+Tokens are pieces of text. Even the new reviewer thread got some input from cache. **A 71.4% cache hit rate does not mean a 71.4% saving.** Compare total usage and answer quality on the same tasks with and without delegation.
 
 ## Run with Codex
 
-The native interface needs an installed Codex CLI, access to the selected models and Python's `websockets` package. The compatibility target for this preview is `codex-cli 0.181.0-alpha.34`. Other builds can change the app-server protocol or model catalog. Use an isolated environment for the transport dependency.
+Sign in to the Codex CLI with access to Luna, Terra and Sol. This preview targets `codex-cli 0.181.0-alpha.34`. Other builds may change the model list or the connection to Codex.
+
+**1. Check compatibility.** Run these commands in the repository. Neither check sends a task to a model.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install websockets==15.0.1
 .venv/bin/python -IB cli/codex-codriver-8z5.py --doctor
 .venv/bin/python -IB cli/codex-codriver-8z5.py --check-native
+```
+
+**2. Open Codex with Co-Driver.** This leaves the original `codex` executable in place.
+
+```sh
 .venv/bin/python -IB cli/codex-codriver-8z5.py --details
 ```
 
-Choose **co-driver auto** under `/model` in the launched session. The last command opens the interface. Sending a task can contact your configured Codex service and consume quota. The launcher asks for standard speed, read-only work and session-specific tooling. It runs its own specialist threads. The ordinary `codex` executable stays in place.
+Open `/model` and select **Co-Driver** in **auto** mode. Try the first receipt question to see the model, effort and reason alongside the answer.
 
-Prefer a standalone terminal? Run `./codex-codriver --compact --details` with Codex on your path. See the [CLI guide](docs/cli.md) for limits, diagnostics, optional installation and rollback.
+> **Live tasks use Codex quota.** Read-only mode restricts workspace edits. Prompts and files Codex reads can still reach the model. Start with fictional data.
 
-| To control the team | Use |
+**3. Watch the team.** From a second terminal in the checkout, run `./codex-codriver --monitor` for live updates or `./codex-codriver --report` for one snapshot.
+
+<details>
+<summary>Control delegation, thread reuse and extra turns</summary>
+
+Append these options to the launch command. By default, up to two helpers can work in parallel and each request gets four extra turns. Follow-ups, retries and reviews count toward that limit.
+
+| Goal | Option |
 | --- | --- |
-| Keep work with the lead | `--solo` |
-| Delegate only on request | `--explicit-only` |
-| Cap parallel specialists and extra turns separately | `--agents 2 --max-extra 2` |
-| Ask for a fresh review after synthesis | `--review always` within the available budget |
-| Compare against fresh specialist threads | `--no-reuse` |
-| Watch usage in a second terminal | `./codex-codriver --monitor` |
+| Keep the lead working alone | `--solo` |
+| Only delegate when explicitly asked | `--explicit-only` |
+| Allow one helper at a time and two extra turns in total | `--agents 1 --max-extra 2` |
+| Request an independent check within the remaining budget | `--review always` |
+| Give each specialist request a new thread | `--no-reuse` |
 
-A reused thread and a cached input token measure different things. The monitor reports observed usage. A high cache percentage alone cannot establish savings.
+A specialist can resume a compatible thread for the same task, directory, role, model and effort. Threads expire after five idle minutes or four specialist turns. A tight budget can leave a review outstanding.
 
-## When should the lead work alone?
+Prefer a standalone terminal? Try `./codex-codriver --compact --details` and enter `/routes`. The [CLI guide](docs/cli.md) covers installation, controls, troubleshooting and rollback.
 
-On 96 synthetic English conversations, **8Z.5 matched the labeled starting team size 78 times**, up from 48 for 8Z.4.
+</details>
 
-| Offline planning result | 8Z.4 | 8Z.5 |
+## How often did it pick the right team?
+
+In an [offline study](docs/evaluations/8z5.md) of 96 synthetic English conversations, **8Z.5 matched the expected starting team size in 81.3% of cases**, up from 50.0%. It also asked for help more often on tasks the lead could handle alone.
+
+| Planning decision | 8Z.4 | 8Z.5 |
 | --- | ---: | ---: |
-| Appropriate starting team | 48/96 | 78/96 |
-| Appropriate when help was required | 4/50 | 36/50 |
-| Unnecessary delegation on solo tasks | 2/46 | 4/46 |
-| Total initial specialist assignments | 10 | 56 |
+| Correct starting team size overall | 48/96 | **78/96** |
+| Correct size when help was needed | 4/50 | **36/50** |
+| Unnecessary delegation | 2/46 | 4/46 |
+| Total specialist assignments proposed at the start | 10 | 56 |
 
-The two planners chose identical lead settings on all 96 final turns. More specialist assignments could increase spend. The [study](docs/evaluations/8z5.md) evaluates team size only. Use the [paired evaluator](evaluation/README.md) with your own cases and the [benchmark protocol](BENCHMARKS.md) to investigate answer quality, costs and latency.
+Both versions chose identical lead models and effort levels on all 96 final turns. No specialists ran in this study. Answer quality, latency and cost still need a [matched live comparison](BENCHMARKS.md).
 
 ## Code and models
 
-| Start here | What you will find |
+| Start here | What you can inspect |
 | --- | --- |
-| [8Z.5 launcher](cli/codex-codriver-8z5.py) · [provenance](cli/NOTICE.md) | The runnable planner, Codex integration, specialist orchestration, terminal and accounting. Earlier launchers are [archived](cli/archive/README.md). |
-| [8S–8Y model guide](models/README.md) · [manifest](models/manifest.json) | Fitted heads, adapters, switching policies and three split checkpoints. [Score a checkpoint](research/score_checkpoint.py) separately with a pinned external encoder. |
-| [Earlier models](research/early/README.md) · [routing history](research/history/README.md) | Offline classifier example, tuned encoder changes, research snapshots, training code and compatibility harnesses. Some experiments require additional inputs. |
-| [Offline tests](tests/test_cli.py) · [evaluation](evaluation/README.md) | Exercise the packaged CLI and compare planners on fresh, locally supplied conversations. |
+| [Launcher](cli/codex-codriver-8z5.py) · [Provenance](cli/NOTICE.md) · [Earlier builds](cli/archive/README.md) | Local routing rules, Codex integration, specialist threads and token accounting. Codex thread settings show the requested route. Provider execution and billing require separate evidence. |
+| [Tests](tests/test_cli.py) · [Paired evaluator](evaluation/README.md) | Check the CLI and compare planners on your own conversations. |
+| [Model weights](models/README.md) · [Manifest](models/manifest.json) · [Checkpoint scorer](research/score_checkpoint.py) | Fitted classifiers, adapters and switching policies from phases 8S–8Y. Scoring uses a separate encoder. |
+| [Earlier models](research/early/README.md) · [Research history](research/history/README.md) | Training code, experiment snapshots and compatibility tests. Some need additional inputs. |
 
-The default launcher uses local rules and stored classifications for synthetic examples. The research checkpoints are **separate experiments**. Cloning the repository does not activate them in the router. Luna, Terra and Sol run through Codex. Their weights, third-party base checkpoints, private corpora, account configuration and session logs are outside this repository.
+The default launcher uses local rules and stored classifications for synthetic examples. The research checkpoints run separately. Luna, Terra and Sol are accessed through Codex. The repository excludes their weights, third-party base models, private datasets and session logs.
 
-## Verify the checkout
+<details>
+<summary>Verify the checkout and restore split checkpoints</summary>
 
 ```sh
 ./codex-codriver --check-routing
@@ -88,11 +152,13 @@ python3 -IB tools/models.py verify
 python3 -B -m unittest discover -s tests -v
 ```
 
-To assemble the three split 8S and 8T checkpoints locally, run `python3 -IB tools/models.py restore`. The command checks all parts against the original SHA-256 digests and leaves existing files intact.
+To assemble the three split 8S and 8T checkpoints, run `python3 -IB tools/models.py restore`. It verifies SHA-256 digests and keeps existing files intact.
+
+</details>
 
 ## Project and licensing
 
-This is an experimental source and model preview. **No project license has been adopted.** The [source-available plan](docs/licensing.md) describes proposed terms for personal and internal business use. See [third-party notices](THIRD_PARTY_NOTICES.md) and [contact Bee Flow](https://beeflow.nl/contact) about distribution or hosting.
+**No project license has been adopted.** The [source-available proposal](docs/licensing.md) describes intended personal and internal business use. See [third-party notices](THIRD_PARTY_NOTICES.md) and [contact Bee Flow](https://beeflow.nl/contact) about distribution or hosting.
 
 Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-driver/issues/1) or [a fair comparison with plain Codex](https://github.com/Bee-Flow/codex-co-driver/issues/2). Please use fictional examples and keep private code, conversations and logs out of public submissions.
 

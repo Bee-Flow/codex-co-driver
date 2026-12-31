@@ -4,18 +4,18 @@
 
 ## Choose a mode
 
-Start in a disposable directory with fictional English tasks. The preview requests a read-only Codex workspace, disables other configured MCP servers for the launched session, and registers its own assessment tool. Read-only work can still expose information to a model if the task involves reading files. Session metadata and local usage snapshots may be written.
+Start in a disposable directory with fictional English tasks. The preview requests a read-only Codex workspace, asks Codex to disable other MCP servers listed in the user’s base `config.toml` for this session, and registers its own assessment tool. Read-only work can still expose information to a model if the task involves reading files. Session metadata and local usage snapshots may be written.
 
 | Command from the checkout | Purpose | Live requests |
 | --- | --- | --- |
-| `./codex-codriver --demo` | Follow model and effort changes on four examples | None |
+| `./codex-codriver --demo` | Follow model and effort changes on six examples | None |
 | `./codex-codriver --team-preview "Explain what a retry does."` | Inspect a starting plan for one task | None |
 | `./codex-codriver --check-routing` | Run 18 fixed dispatch checks | None |
 | `./codex-codriver --doctor` | Check local Codex configuration and MCP registration in a temporary home | None |
 | `./codex-codriver --check-native` | Exercise the local model picker over a Unix socket | No task submitted |
 | `./codex-codriver --details` | Launch the standard terminal with inline team information | When you submit work |
 | `./codex-codriver --compact --details` | Use the standalone terminal and inspect routes with `/routes` | When you submit work |
-| `./codex-codriver --try` | Exercise four successive turns in a temporary workspace | Yes |
+| `./codex-codriver --try` | Exercise four live turns in a temporary workspace | Yes |
 | `./codex-codriver --try-team` or `--try-reuse` | Exercise delegation or handoff with a review | Yes |
 | `./codex-codriver --compare count` | Compare the bundled 8Z.4 reference and 8Z.5 | Yes, both versions |
 
