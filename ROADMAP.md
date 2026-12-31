@@ -9,6 +9,12 @@ We’re testing a prototype privately. This roadmap describes the proposed publi
 - [ ] [Define when a completed task can be marked verified](https://github.com/Bee-Flow/codex-co-driver/issues/1). A second reader should be able to classify missing evidence, stale reviews and a fully checked revision consistently.
 - [ ] [Design the first matched CLI benchmark](https://github.com/Bee-Flow/codex-co-driver/issues/2). Specify task pairs, budgets, cache conditions and a blank reporting table using the [benchmark protocol](BENCHMARKS.md).
 
+## What the private prototype taught us
+
+The [8Z.5 offline evaluation](docs/evaluations/8z5.md) found two recurring mistakes. The planner can mistake parallel execution inside an application for a request to involve multiple assistants. It can also schedule a reviewer before there is a draft to check.
+
+For the next evaluation, keep separate counts for unnecessary starts and missed assignments. Include a task where the lead and a specialist own different results. Check the actual order of work whenever a reviewer needs a finished draft.
+
 ## 1. Define the routing contract · Current
 
 - Describe the goal, uncertainty, risk, available checks and user constraints. Include a pair of tasks where the same phrase changes meaning.

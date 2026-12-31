@@ -2,7 +2,11 @@
 
 [Project overview](README.md) · [Help design the pilot](https://github.com/Bee-Flow/codex-co-driver/issues/2)
 
-**Proposed protocol.** There are no published results yet. The main question is whether routing improves verified completion at a given budget, or lowers cost while preserving quality.
+**Proposed live comparison.** The main question is whether routing improves verified completion at a given budget, or lowers cost while preserving quality.
+
+## What we have measured
+
+The [8Z.5 offline study](docs/evaluations/8z5.md) compares starting team sizes across two private Co-Driver versions. It found more correct plans and more unnecessary delegation. A comparison with plain Codex is still pending.
 
 ## Set up a fair comparison
 
@@ -28,6 +32,8 @@ Report failed, partial, blocked, cancelled and unverified outcomes separately. D
 | First-pass success | Tasks verified on the first attempt / all assigned tasks |
 | Unwanted writes | Read-only tasks with unauthorized writes / assigned read-only tasks |
 | Routing accuracy | Agreement with independently labeled goals, permissions and required checks, reported separately |
+| Unnecessary delegation | Solo tasks where the planner proposed at least one initial specialist / all tasks labeled for a solo start |
+| Uncached input per verified task | All input tokens minus cached input tokens, summed across all attempts and divided by verified tasks |
 | Tokens per verified task | Total input and output tokens across all attempts / verified tasks |
 | Cache share | Cached input tokens / all input tokens |
 | Estimated cost per verified task | Total estimated cost across all attempts / verified tasks |

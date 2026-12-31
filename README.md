@@ -9,6 +9,12 @@
 
 [Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Licensing](docs/licensing.md) · [Get involved](#get-involved)
 
+## When should the lead work alone?
+
+In a [private prototype study](docs/evaluations/8z5.md), 8Z.5 picked an appropriate starting team in **78 of 96** synthetic conversations, up from **48 of 96** with 8Z.4. It recognized more requests for parallel work. It also proposed unnecessary help in 4 of 46 solo cases, up from 2.
+
+The study scored plans only. A live comparison still needs to measure answer quality and resource use.
+
 ## Try the routing challenge
 
 **Which of these tasks should produce a code change?** Assume the project allows edits unless the user says otherwise.
@@ -86,8 +92,9 @@ flowchart TD
 | --- | --- |
 | Design, scenarios and contribution templates | Available here |
 | Routing and verification prototype | Private testing |
-| Integration with the standard Codex CLI | Planned |
-| Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No published results. |
+| Integration with the standard Codex CLI | Private compatibility tests. Full terminal validation remains open. |
+| Initial team size | [8Z.5 offline evaluation](docs/evaluations/8z5.md) on synthetic conversations |
+| Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No live comparison yet. |
 | Adaptive routing | Proposed. Requires independent evaluation. |
 
 ## Source-available licensing
