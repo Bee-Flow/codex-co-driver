@@ -1,0 +1,80 @@
+{
+  "name": "models/bge817",
+  "kind": "bge",
+  "seed": 817,
+  "model": "BAAI/bge-small-en-v1.5",
+  "device": "cpu",
+  "train": 180,
+  "val": 60,
+  "seconds": 25.258,
+  "loss": [
+    0.070431,
+    0.048596
+  ],
+  "delta_norm": 1.2032660245895386,
+  "params": 2306,
+  "reload_max": 2.765655517578125e-05,
+  "unchanged_base": true,
+  "frozen": {
+    "en": {
+      "n": 60,
+      "scope_pair": 38,
+      "correct_scope": 96,
+      "continue_ok": 58,
+      "hold_ok": 57,
+      "pair": 36,
+      "miss": 22,
+      "unneeded": 4
+    }
+  },
+  "trained": {
+    "en": {
+      "n": 60,
+      "scope_pair": 39,
+      "correct_scope": 97,
+      "continue_ok": 58,
+      "hold_ok": 56,
+      "pair": 37,
+      "miss": 19,
+      "unneeded": 6
+    }
+  },
+  "flips_on_reload": 0,
+  "eval_delta": 1.1253609657287598,
+  "sample": [
+    [
+      [
+        -3.1898202896118164,
+        -5.660769939422607
+      ],
+      [
+        7.112188339233398,
+        -4.6559062004089355
+      ]
+    ],
+    [
+      [
+        -3.6414132118225098,
+        0.9917750954627991
+      ],
+      [
+        4.387628555297852,
+        -4.922895431518555
+      ]
+    ],
+    [
+      [
+        -4.909542083740234,
+        2.593106269836426
+      ],
+      [
+        6.632457733154297,
+        -3.0982625484466553
+      ]
+    ]
+  ],
+  "tensor_digest": "c2578e67fe26e2c1c626fea0cc5e41c482d66a4d5319fdc1813882dec9fb3d7e",
+  "weight_sha": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+  "artifact": "e0fc85554818fb1fe0f817daa9f39cadce431e2a3d1093eeb14edf67f5650283",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+}

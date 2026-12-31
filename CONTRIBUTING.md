@@ -1,6 +1,6 @@
 # Contributing to Codex Co-Driver
 
-We welcome design feedback, synthetic routing scenarios and documentation corrections. The project is in active development and the public repository is documentation-only. Please wait to submit implementation code until we publish the software license and open the project to code contributions.
+We welcome design feedback, synthetic routing scenarios and documentation corrections. The repository now includes a read-only CLI preview, research source and model artifacts. We are accepting documentation and scenario proposals while the project license is under review. Please wait to submit implementation code or weights until we open those contributions.
 
 ## Where to start
 
@@ -20,6 +20,10 @@ Write two fictional prompts that differ in one important way. Explain which deci
 Interested in measurement? Review the [proposed benchmark protocol](BENCHMARKS.md) and suggest a case that a simple success rate could hide.
 
 Use invented names and data. Omit real prompts, customer information, repository contents, credentials, traces and private configuration.
+
+## Checking the preview
+
+Use `./codex-codriver --check-routing`, `python3 -IB tools/models.py verify` and `python3 -B -m unittest discover -s tests -v` from the repository root. See the [CLI guide](docs/cli.md) before running a live comparison. For a planning issue, report which version and flags you used, a fictional input, the expected decision and the observed route. Omit your environment, project paths and full traces.
 
 ## Community guidelines
 

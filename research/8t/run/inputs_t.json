@@ -1,0 +1,10 @@
+{
+  "sha": "8d4ab1b3a619e61c09f588008bb2ea606dc9d59f9eacfd084d1ad57afd05ba8b",
+  "tokenizer": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+  "train": 2849,
+  "cal": 48,
+  "control": 72,
+  "maxlen": 35,
+  "chars": 73624,
+  "items": 5866
+}

@@ -1,9 +1,9 @@
 # Source-available licensing plan
 
-We plan to publish the source of Codex Co-Driver so individuals and companies can inspect it, adapt it and use it internally for free. You could charge for the work you produce. Selling the router itself or access to it would require a separate agreement with Bee Flow.
+The source and research models are available for inspection. Bee Flow proposes to allow individuals and companies to adapt and use Co-Driver internally for free. You could charge for the work you produce. Selling the router itself or access to it would require a separate agreement with Bee Flow.
 
 > [!IMPORTANT]
-> **This page grants no license.** The router is in private testing. This repository currently contains documentation and examples. The final license will specify which files and releases it covers.
+> **This page grants no license.** No project license has been adopted for this preview. The final license will specify which source files, model artifacts and releases it covers. See the [third-party notices](../THIRD_PARTY_NOTICES.md) for external components.
 
 ## How the plan applies
 

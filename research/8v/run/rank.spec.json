@@ -1,0 +1,9 @@
+{
+  "batch": 96,
+  "epochs": 1,
+  "eval_every": 1100,
+  "lr": 0.00048,
+  "max_seconds": 1480,
+  "seed": 890065,
+  "sha": "fd75174c7f0338c8a7d6b87eb3e11da1bcb5c0c6339ddc4a1ba447a2bdb4b6dc"
+}

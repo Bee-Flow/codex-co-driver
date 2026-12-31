@@ -2,6 +2,8 @@
 
 Use this checklist for each proposed release, including a source archive, binary, package or container. The [source-available licensing plan](licensing.md) describes the intended uses. A release needs its own approved license.
 
+The current preview has a [model inventory](../models/README.md), [launcher provenance](../cli/NOTICE.md) and [third-party notices](../THIRD_PARTY_NOTICES.md). These are inputs to review. Approval of a project license is still pending.
+
 ## Record what ships
 
 For each component, record its origin and the terms that cover the exact version. Use separate entries for source code, model weights, datasets, examples, documentation and artwork. Distinguish files in the release from optional downloads and external services.

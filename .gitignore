@@ -21,3 +21,13 @@ coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Reconstructed checkpoints, local environments and Python caches
+/models/8s/final.safetensors
+/models/8t/action.safetensors
+/models/8t/v1-action.safetensors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/8j-tuned.safetensors

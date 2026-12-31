@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "type": "string"
+    },
+    "signal": {
+      "type": "string",
+      "enum": [
+        "done",
+        "blocked",
+        "needs_input",
+        "failed",
+        "regression",
+        "scope",
+        "complexity",
+        "contracts",
+        "inefficient",
+        "finding"
+      ]
+    },
+    "tests": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "na",
+        "unknown"
+      ]
+    },
+    "review": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "na",
+        "unknown"
+      ]
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "result",
+    "signal",
+    "tests",
+    "review",
+    "tools"
+  ]
+}

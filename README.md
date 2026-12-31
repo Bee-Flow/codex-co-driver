@@ -1,114 +1,101 @@
 ![Codex Co-Driver — You drive. Co-Driver finds the smartest route.](docs/assets/codex-co-driver.jpg)
 
-**Codex Co-Driver is a local-first routing experiment for the [Codex CLI](https://github.com/openai/codex).** Describe a task once. The goal is to recommend a model, reasoning effort and team, then show what actually ran and what evidence supports the result.
+# Codex Co-Driver
 
-> [!NOTE]
-> **Private prototype · Source-available release planned**
->
-> This repository contains design documents, examples and contribution templates. The router source and installable CLI are not yet public.
+**See which model takes a task, why it was chosen and how much work the team did.** Co-Driver 8Z.5 adds an automatic route to the [Codex CLI](https://github.com/openai/codex) model picker. Its local planner chooses a lead, sets reasoning effort and decides whether specialists can start useful work in parallel.
 
-[Try the routing challenge](#try-the-routing-challenge) · [Project status](#project-status) · [Benchmarks](BENCHMARKS.md) · [Licensing](docs/licensing.md) · [Get involved](#get-involved)
+**Public research preview · English tasks · Read-only workspace · Linux**
+
+[Try it offline](#try-it-offline) · [Run with Codex](#run-with-codex) · [Model weights](models/README.md) · [Evaluation](docs/evaluations/8z5.md) · [Licensing status](docs/licensing.md)
+
+## Try it offline
+
+Use Git and Python 3.11 or later. These commands work from a checkout without a Codex account, a GPU or a model download.
+
+```sh
+git clone https://github.com/Bee-Flow/codex-co-driver.git
+cd codex-co-driver
+./codex-codriver --demo
+./codex-codriver --team-preview
+./codex-codriver --dashboard-demo
+```
+
+The demo previews four routes. Watch the lead move from **Luna 6 Low** to **Terra 6.1 Medium** to **Sol 6.2 High**, then stay on Sol and lower its effort to **Medium**. The team preview explains each proposed role. The dashboard demo uses example numbers.
+
+Try two requests about the same system. The first asks for a count. The second explicitly assigns independent work.
+
+```sh
+./codex-codriver --team-preview "A worker committed event 15 and crashed before ACK. The retry hit a unique key in the same transaction. How many effects committed?"
+./codex-codriver --team-preview "Use two agents to review rollback for a distributed event API. Have one inventory the facts and the other propose failure recovery tests."
+```
+
+## Run with Codex
+
+The native interface needs an installed Codex CLI, access to the selected models and Python's `websockets` package. The compatibility target for this preview is `codex-cli 0.181.0-alpha.34`. Other builds can change the app-server protocol or model catalog. Use an isolated environment for the transport dependency.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install websockets==15.0.1
+.venv/bin/python -IB cli/codex-codriver-8z5.py --doctor
+.venv/bin/python -IB cli/codex-codriver-8z5.py --check-native
+.venv/bin/python -IB cli/codex-codriver-8z5.py --details
+```
+
+Choose **co-driver auto** under `/model` in the launched session. The last command opens the interface. Sending a task can contact your configured Codex service and consume quota. The launcher asks for standard speed, read-only work and session-specific tooling. It runs its own specialist threads. The ordinary `codex` executable stays in place.
+
+Prefer a standalone terminal? Run `./codex-codriver --compact --details` with Codex on your path. See the [CLI guide](docs/cli.md) for limits, diagnostics, optional installation and rollback.
+
+| To control the team | Use |
+| --- | --- |
+| Keep work with the lead | `--solo` |
+| Delegate only on request | `--explicit-only` |
+| Cap parallel specialists and extra turns separately | `--agents 2 --max-extra 2` |
+| Ask for a fresh review after synthesis | `--review always` within the available budget |
+| Compare against fresh specialist threads | `--no-reuse` |
+| Watch usage in a second terminal | `./codex-codriver --monitor` |
+
+A reused thread and a cached input token measure different things. The monitor reports observed usage. A high cache percentage alone cannot establish savings.
 
 ## When should the lead work alone?
 
-In a [private prototype study](docs/evaluations/8z5.md), 8Z.5 picked an appropriate starting team in **78 of 96** synthetic conversations, up from **48 of 96** with 8Z.4. It recognized more requests for parallel work. It also proposed unnecessary help in 4 of 46 solo cases, up from 2.
+On 96 synthetic English conversations, **8Z.5 matched the labeled starting team size 78 times**, up from 48 for 8Z.4.
 
-The study scored plans only. A live comparison still needs to measure answer quality and resource use.
+| Offline planning result | 8Z.4 | 8Z.5 |
+| --- | ---: | ---: |
+| Appropriate starting team | 48/96 | 78/96 |
+| Appropriate when help was required | 4/50 | 36/50 |
+| Unnecessary delegation on solo tasks | 2/46 | 4/46 |
+| Total initial specialist assignments | 10 | 56 |
 
-## Try the routing challenge
+The two planners chose identical lead settings on all 96 final turns. More specialist assignments could increase spend. The [study](docs/evaluations/8z5.md) evaluates team size only. Use the [paired evaluator](evaluation/README.md) with your own cases and the [benchmark protocol](BENCHMARKS.md) to investigate answer quality, costs and latency.
 
-**Which of these tasks should produce a code change?** Assume the project allows edits unless the user says otherwise.
+## Code and models
 
-1. “Build a read-only preview for closed tickets.”
-2. “Review the preview for closed tickets. Keep the workspace read-only.”
-
-<details>
-<summary><strong>Compare your answer with the proposed routes</strong></summary>
-
-### 1. Build the preview
-
-“Read-only” describes the feature. Start with one coding agent and a focused change. Check that a closed ticket opens in the preview, that the preview cannot change it and that editing an open ticket still works.
-
-### 2. Review the preview
-
-“Read-only” describes the agent’s permissions. Inspect the existing behavior and report findings with supporting evidence. Leave the workspace unchanged. If a check would write files, explain what remains unverified.
-
-Both examples are fictional. You can [propose another pair](https://github.com/Bee-Flow/codex-co-driver/issues/new/choose).
-
-</details>
-
-## Same bug, different assignment
-
-Imagine a job sometimes runs twice after a timeout. These two requests call for different plans.
-
-| Decision | “Find out why it runs twice.” | “Fix it and add a regression test.” |
-| --- | --- | --- |
-| **First step** | Trace the retry path without editing files. | Reproduce the duplicate in an isolated test. |
-| **Model and effort** | Start with moderate effort. Escalate if the evidence supports competing causes. | Choose a model suited to concurrency, subject to the user’s selection. |
-| **Team** | One investigator. | One implementer. Add a reviewer if the change affects shared retry logic. |
-| **Evidence** | Show how one request leads to two executions. Identify any uncertainty. | Show the test failing before the fix and passing afterward. Check that legitimate retries still work. |
-
-<details>
-<summary><strong>Can a reviewer approve the work while the result is still unverified?</strong></summary>
-
-Yes. Suppose you ask for a chess game that supports both mouse and touch input. The original plan assigns one developer. A reviewer joins later to inspect the move logic.
-
-| Signal | What the activity view should say |
+| Start here | What you will find |
 | --- | --- |
-| Plan | One developer. |
-| Observed work | One developer and one reviewer. Show why the reviewer joined. |
-| Review | Move logic approved for the current revision. |
-| Checks | Mouse input passed. Touch input has no recorded check. |
-| Result | **Unverified.** Run the missing touch check on the same revision. |
+| [8Z.5 launcher](cli/codex-codriver-8z5.py) · [provenance](cli/NOTICE.md) | The runnable planner, Codex integration, specialist orchestration, terminal and accounting. Earlier launchers are [archived](cli/archive/README.md). |
+| [8S–8Y model guide](models/README.md) · [manifest](models/manifest.json) | Fitted heads, adapters, switching policies and three split checkpoints. [Score a checkpoint](research/score_checkpoint.py) separately with a pinned external encoder. |
+| [Earlier models](research/early/README.md) · [routing history](research/history/README.md) | Offline classifier example, tuned encoder changes, research snapshots, training code and compatibility harnesses. Some experiments require additional inputs. |
+| [Offline tests](tests/test_cli.py) · [evaluation](evaluation/README.md) | Exercise the packaged CLI and compare planners on fresh, locally supplied conversations. |
 
-If a separate browser test already demonstrates touch input on that revision, it can supply the missing evidence. The absence of an automatically matched test suite alone cannot settle the result.
+The default launcher uses local rules and stored classifications for synthetic examples. The research checkpoints are **separate experiments**. Cloning the repository does not activate them in the router. Luna, Terra and Sol run through Codex. Their weights, third-party base checkpoints, private corpora, account configuration and session logs are outside this repository.
 
-</details>
+## Verify the checkout
 
-## Proposed architecture
-
-```mermaid
-flowchart TD
-    A["Task, permissions and user choices"] --> B["Define the goal and required checks"]
-    B --> C["Suggest a model, effort and team"]
-    C --> D["Run within the agreed limits"]
-    D --> E{"Independent checks on the final revision"}
-    E -->|Passed| F["Report the verified result"]
-    E -->|Failed| G{"Retry allowed and within budget?"}
-    G -->|Yes| C
-    G -->|No| H["Report the failure"]
-    E -->|Missing evidence| I["Explain what remains unverified"]
-    F --> J["Evaluate local preferences offline"]
-    J -. Future tasks .-> C
+```sh
+./codex-codriver --check-routing
+python3 -IB tools/models.py verify
+python3 -B -m unittest discover -s tests -v
 ```
 
-- **User control.** Respect explicit model choices, approval requirements, file boundaries and delegation limits. Ask for clarification if the allowed action is unclear.
-- **Privacy.** Keep routing history local by default. Avoid storing raw prompts or source code. Codex may still use a remote model.
-- **Learning.** Test proposed rule changes on separate tasks before adopting them. Make local preferences easy to inspect, disable and reset.
+To assemble the three split 8S and 8T checkpoints locally, run `python3 -IB tools/models.py restore`. The command checks all parts against the original SHA-256 digests and leaves existing files intact.
 
-## Project status
+## Project and licensing
 
-| Area | Status |
-| --- | --- |
-| Design, scenarios and contribution templates | Available here |
-| Routing and verification prototype | Private testing |
-| Integration with the standard Codex CLI | Private compatibility tests. Full terminal validation remains open. |
-| Initial team size | [8Z.5 offline evaluation](docs/evaluations/8z5.md) on synthetic conversations |
-| Cost, cache reuse and quality comparison | [Protocol proposed](BENCHMARKS.md). No live comparison yet. |
-| Adaptive routing | Proposed. Requires independent evaluation. |
-
-## Source-available licensing
-
-We plan to publish the router source for **free personal and internal business use**, including private modifications. An agency could use Co-Driver to build and sell a client’s app. If it ships Co-Driver inside the app or sells access to the router, it would need a separate commercial agreement.
-
-See the [licensing plan and examples](docs/licensing.md) or [contact Bee Flow](https://beeflow.nl/contact) about distribution or hosting. No project license has been adopted yet.
-
-## Get involved
-
-**If you pick a model for one turn, when should automatic routing resume?** Join the [model selection discussion](https://github.com/Bee-Flow/codex-co-driver/discussions/3), or weigh in on [independent verification](https://github.com/Bee-Flow/codex-co-driver/discussions/4) and [quality per token](https://github.com/Bee-Flow/codex-co-driver/discussions/5).
+This is an experimental source and model preview. **No project license has been adopted.** The [source-available plan](docs/licensing.md) describes proposed terms for personal and internal business use. See [third-party notices](THIRD_PARTY_NOTICES.md) and [contact Bee Flow](https://beeflow.nl/contact) about distribution or hosting.
 
 Help define [what counts as verified](https://github.com/Bee-Flow/codex-co-driver/issues/1) or [a fair comparison with plain Codex](https://github.com/Bee-Flow/codex-co-driver/issues/2). Please use fictional examples and keep private code, conversations and logs out of public submissions.
 
-[Roadmap](ROADMAP.md) · [Open questions](DISCUSSIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+[Design scenarios](docs/design.md) · [Roadmap](ROADMAP.md) · [Open questions](DISCUSSIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 An independent community project by [Bee Flow](https://github.com/Bee-Flow). OpenAI does not maintain or endorse this project.

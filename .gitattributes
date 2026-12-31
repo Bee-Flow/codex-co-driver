@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.header binary
+*.f16 binary
+*.npz binary
+*.safetensors binary
+*.part[0-9][0-9] binary
+*.z binary
+*.png binary
+*.jpg binary

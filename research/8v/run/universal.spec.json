@@ -1,0 +1,10 @@
+{
+  "seed": 890067,
+  "sha": "1784221355eec289efdeaaa0e76bf8ab00484cae74860a1faea08149e1dce227",
+  "epochs": 1,
+  "batch": 96,
+  "lr": 0.00016,
+  "max_seconds": 1300,
+  "eval_every": 820,
+  "initial_from": "action.final.json"
+}

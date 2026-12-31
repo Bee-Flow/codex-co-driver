@@ -2,14 +2,14 @@
 
 [Project overview](README.md) · [Discuss a design choice](https://github.com/Bee-Flow/codex-co-driver/discussions)
 
-We’re testing a prototype privately. This roadmap describes the proposed public CLI project. The sequence may change as we learn.
+The [8Z.5 research preview](docs/cli.md) provides a read-only CLI, a local route preview, specialist scheduling and usage reporting. [Model experiments](models/README.md) run separately. The next milestone is a matched live evaluation with independent quality checks.
 
 ## Open work
 
 - [ ] [Define when a completed task can be marked verified](https://github.com/Bee-Flow/codex-co-driver/issues/1). A second reader should be able to classify missing evidence, stale reviews and a fully checked revision consistently.
 - [ ] [Design the first matched CLI benchmark](https://github.com/Bee-Flow/codex-co-driver/issues/2). Specify task pairs, budgets, cache conditions and a blank reporting table using the [benchmark protocol](BENCHMARKS.md).
 
-## What the private prototype taught us
+## What the offline evaluation taught us
 
 The [8Z.5 offline evaluation](docs/evaluations/8z5.md) found two recurring mistakes. The planner can mistake parallel execution inside an application for a request to involve multiple assistants. It can also schedule a reviewer before there is a draft to check.
 
@@ -25,7 +25,7 @@ For the next evaluation, keep separate counts for unnecessary starts and missed 
 
 ## 2. Preview a route locally
 
-- Investigate supported Codex CLI integration points and version compatibility.
+- Expand the compatibility matrix beyond the current Codex alpha and test graceful fallback when the native picker is unavailable.
 - Propose a model, reasoning effort and context selection with a concise rationale.
 - Let users override the proposal or opt out without changing their existing defaults.
 
@@ -33,7 +33,7 @@ For the next evaluation, keep separate counts for unnecessary starts and missed 
 
 ## 3. Execute within limits
 
-- Introduce single-agent execution before parallel delegation. Define ownership of files and integration checks.
+- Compare solo execution with parallel delegation. Define ownership of files and integration checks before enabling edits.
 - Show the proposed and observed model, effort and team separately. Mark unavailable observations as unknown. Record the reason when a reviewer joins later.
 - Track context, token use, cache reuse and cost estimates across all attempts.
 - Separate model availability fallback from escalation after a failed check. Stop on denied permissions, exhausted budgets or unresolved conflicts.

@@ -1,0 +1,16 @@
+{
+  "sha": "c9cfd4f27933fb833fd5bbafd5bb660125e6ba2c7668a548fb08bbff1060410f",
+  "drift": 0.0001,
+  "gpu": {
+    "epoch": 1,
+    "cut": 0.504709
+  },
+  "cpu": {
+    "epoch": 1,
+    "cut": 0.5047,
+    "known": [
+      9,
+      0
+    ]
+  }
+}

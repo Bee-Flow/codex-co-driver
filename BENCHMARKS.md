@@ -6,7 +6,7 @@
 
 ## What we have measured
 
-The [8Z.5 offline study](docs/evaluations/8z5.md) compares starting team sizes across two private Co-Driver versions. It found more correct plans and more unnecessary delegation. A comparison with plain Codex is still pending.
+The [8Z.5 offline study](docs/evaluations/8z5.md) compares starting team sizes across the 8Z.4 and 8Z.5 Co-Driver planners. It found more correct plans and more unnecessary delegation. A comparison with plain Codex is still pending.
 
 ## Set up a fair comparison
 

@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 8Z.5 research preview
+
+- Published the read-only CLI, the 8Z.4 comparison reference and the earlier 8Z launcher archive.
+- Added the [terminal guide](docs/cli.md), an [offline evaluator](evaluation/README.md), scripted CLI checks and a local model verifier.
+- Included historical routing and training code, fitted models, an encoder delta and [8S–8Y checkpoint manifests](models/README.md).
+- Updated [third-party notices](THIRD_PARTY_NOTICES.md) and clarified the pending project license.
+
+## Earlier documentation
 
 ### Added
 
@@ -14,4 +21,4 @@
 - A [source-available licensing plan](docs/licensing.md) and a [rights checklist](docs/release-rights.md) for future releases.
 - [8Z.5 offline evaluation](docs/evaluations/8z5.md) of starting team size, with paired results, failure cases and limits on what the measurements establish.
 
-No software has been released and no project license has been adopted.
+There is no stable package or adopted project license for this preview.
